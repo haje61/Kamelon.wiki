@@ -14,7 +14,7 @@ Kamelon takes a different approach than S::H::E::K. For S::H::E::K I automatical
 
 Where has Kamelon arrived at this moment? An overview of what has happened so far.
 
-##Commodities
+## Commodities
 At present we have:
 
 A fully operational development and testing framework for this package. Albeit it lacks a versioning system.
