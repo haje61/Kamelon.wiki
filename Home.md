@@ -1,4 +1,4 @@
-#What is Kamelon?
+# What is Kamelon?
 
 Kamelon is a versatile and fully programmable textual content parser that is extremely well suited for syntax highlighting and code folding. Out of the box it comes with about 260 syntax definitions. It is written in Perl and lives in the name space Syntax::Kamelon.
 
@@ -10,7 +10,7 @@ Kamelon takes a different approach than S::H::E::K. For S::H::E::K I automatical
 
 
 
-#Present stage of development
+# Present stage of development
 
 Where has Kamelon arrived at this moment? An overview of what has happened so far.
 
@@ -27,33 +27,33 @@ A diagnostics module that can show you what a loaded syntax definition file look
 A debugger that monitors the highlighting process and allows you to set a watch point. It is still in an infant state but has been essential to the development so far.
 A graphical debugging console, with a text area that shows the highlighting results. It works as an editor, modifications in the text are re-highlighted live.
 
-##Documentation
+## Documentation
 
 Auuwch! There is some basic documentation from the original S::H::E::K project. But other than that I have to start from scratch. 
 
-##Speed
+## Speed
 Ever since I started developing S::H::E::K I have been running a benchmark test. It has always been the same test. Now I use it for Kamelon. I started out with an average speed of 2,100 characters per second. At present it does about 15,400 characters per second. I guess that's it for a pure Perl setup. By the way, I use a 12 year old PC with an Athlon64 X2 and OpenSuSE 13.2.
 
-#Development plan
+# Development plan
 
-##Increase speed
+## Increase speed
 
 My aim is to make Kamelon the fasted highlighter available. Kamelon is about four times faster than S::H::E::K. That still does not make it a fast highlighter. Perl has integrated facilities to interface with other programming languages, especially C and C++ since it is written in C. I plan to rewrite the heavy and often called  methods in C++.  I estimate it will become somewhere between 10 to 50 times faster.
 
-##Improve debugging
+## Improve debugging
 
 At present the debugger launches warnings when it finds something fishy in the highlighting process. And you have the ability to set a watch point So you can determine what rule in what context parsed a certain position in the text. I want to add a mechanism that allows you to step through the highlighting process. I need some tools to benchmark and time the rules. This way I can prioritize development and measure results more accurately. The debugger console can not yet handle code folding.
 
-##Deamonize it
+## Deamonize it
 
 Make Kamelon Perl independent. This can be done by encapsulating Kamelon into a deamon that listens and responds on a IO socket or TCP port. This way web servers and other software can interface with it the same way they interface with a MYSQL database. 
 
-##Create format parsers
+## Create format parsers
 
 At this moment Kamelon is capable of returning the raw output of the lexers. And we have a simple facility that allows us to format into basic HTML.  Development has so far been focused on getting the process right. The output side of it all has been rendered without care and love. 
 
 I want to create a basic Raw parser module that other users can build upon for their own output formatting. It wood be a good thing to have parser modules for HTML4, HTML5, PDF, Postscript, RTF, ODF, DOC etc. The code folding information in the syntax definitions can be used to actually create active folding points. Or you can use it to create a click-able index. Of cause there should be an option to show line numbers. Preferably in such a way that the user can copy text without copying them along. 
 
-##Improve and add syntax definitions
+## Improve and add syntax definitions
 
 Unfortunately the syntax definition for Perl contains a couple of flaws. That's bad for my ego. And we do not have lexers for Perl6 and PerlXS. I am not happy with the way the Perl syntax definition handles pod-sections in a Perl script. A good thing is that the technology behind it is sound and it can be remedied. I would like to work with the original author of the Perl syntax definition.
